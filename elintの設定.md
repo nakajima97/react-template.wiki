@@ -1,0 +1,52 @@
+# スタイルガイド
+- Standard: https://github.com/standard/standard
+
+# プラグイン
+- eslint-plugin-jsx-a11y
+  - Webアクセシビリティに配慮した記述をJSXで行うための各種ルールを追加する
+- eslint-plugin-react-hooks
+  - React Hooksを使ったとき、適切な記述になるよう用意されたルールを追加する
+
+# ルール
+- padding-line-between-statements
+  - 任意の構文の間に区切りの空行を入れるかどうかを定義するルール
+  - return文の前に常に空行を入れるように設定
+- @typescript-eslint/consistent-type-definitions
+  - オブジェクトの型定義にインターフェースまたは型エイリアスのどちらかを強制するルール
+  - eslint-config-standard-with-typescriptがインターフェースを強制しているので無効化
+- @typescript-eslint/no-misused-promises
+  - Promiseの誤用を防ぐためのルール
+  - 何も返さないasync関数のコールに明示的にvoidキーワードをつけることを強制される
+  - 無効化している
+- @typescript-eslint/no-unused-vars
+  - 使用していない変数の定義を許さないルール
+  - 変数および引数の名前の頭を`_`にしたときのみ許容するように設定
+- @typescript-eslint/strict-boolean-expressions
+  - Boolean値が期待される表現でBoolean型以外の使用を許さないルール
+  - 以下の場合には許容するように設定
+    - オブジェクト
+    - 関数
+    - null
+    - undefined
+- @typescript-eslint/triple-stash-reference
+  - トリプルスラッシュ・ディレクティブの使用を禁止するかどうかを定義するルール
+  - eslint-config-standard-with-typescriptが一律禁止していたのをtype属性の場合に限り許可するように設定
+- import/extensions
+  - インポートの際のファイル拡張子を記述するかを定義するルール
+  - npmパッケージ以外のファイルについて以下のみ省略を許可している
+    - js
+    - jsx
+    - ts
+    - tsx
+- import/order
+  - モジュールインポートの順番をカスタマイズできるルール
+  - 以下のルールを指定
+    - reactおよびreact-domモジュールは最初に
+    - 非相対パスは相対パスの直前に
+    - CSS Modulesのインポートを最後に
+- react/display-name
+  - displayNameコンポーネントのプロパティでデバックメッセージでコンポーネントを明示するのに使われる
+  - これがなくてもほとんどの場合はコンポーネントを特定できるため無効化
+- react/prop-types
+  - コンポーネントのpropsに型チェックを行うためのpropTypesプロパティの定義を強制するルール
+  - tsxの場合は無効化するよう設定
